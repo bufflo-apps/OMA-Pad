@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="caramel">
+<head>
+<meta charset="utf-8">
+<title>OMA-Pad</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav class="menubar" id="menubar">
+    <div class="menu">
+      <button class="menu-btn" data-menu="file" data-i18n="menuFile">File</button>
+      <div class="menu-list hidden" id="menu-file">
+        <button id="mNew" data-i18n="newTab">New tab (Ctrl+N)</button>
+        <button id="mOpen" data-i18n="open">Open… (Ctrl+O)</button>
+        <button id="mSave" data-i18n="save">Save (Ctrl+S)</button>
+        <button id="mSaveAs" data-i18n="saveAs">Save As… (Ctrl+Shift+S)</button>
+        <button id="mSaveAll" data-i18n="saveAll">Save all</button>
+        <button id="mCloseTab" data-i18n="closeTab">Close tab (Ctrl+W)</button>
+        <button id="mQuit" data-i18n="quit">Quit</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="edit" data-i18n="menuEdit">Edit</button>
+      <div class="menu-list hidden" id="menu-edit">
+        <button id="mUndo" data-i18n="undo">Undo (Ctrl+Z)</button>
+        <button id="mRedo" data-i18n="redo">Redo (Ctrl+Y)</button>
+        <button id="mSelectAll" data-i18n="selectAll">Select all (Ctrl+A)</button>
+        <button id="mFind" data-i18n="find">Find… (Ctrl+F)</button>
+        <button id="mReplace" data-i18n="replace">Replace… (Ctrl+H)</button>
+        <button id="mGoLine" data-i18n="goLine">Go to line… (Ctrl+G)</button>
+        <button id="mComment" data-i18n="toggleComment">Toggle line comment (Ctrl+/)</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="tools" data-i18n="menuTools">Tools</button>
+      <div class="menu-list hidden" id="menu-tools">
+        <button id="mWrap" data-i18n="wordWrap">Word wrap</button>
+        <button id="mFontMinus" data-i18n="fontMinus">Smaller font (Ctrl+-)</button>
+        <button id="mFontPlus" data-i18n="fontPlus">Bigger font (Ctrl++)</button>
+        <div class="menu-sep"></div>
+        <div class="menu-label" data-i18n="encodingLabel">Encoding (applies on save)</div>
+        <div id="encodingItems"></div>
+        <div class="menu-sep"></div>
+        <div class="menu-label" data-i18n="eolLabel">Line endings (applies on save)</div>
+        <div id="eolItems"></div>
+        <div class="menu-sep"></div>
+        <button id="mWordCount" data-i18n="wordCount">Word count</button>
+        <button id="mSettings" data-i18n="settings">Settings</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="help" data-i18n="menuHelp">Help</button>
+      <div class="menu-list hidden" id="menu-help">
+        <button id="mAbout" data-i18n="about">About</button>
+      </div>
+    </div>
+    <span class="spacer"></span>
+    <span id="dirtyBadge" class="badge off"></span>
+  </nav>
+  <div class="toolbar">
+    <button id="newBtn" title="Ctrl+N">📄 <span data-i18n="newShort">New</span></button>
+    <button id="openBtn" title="Ctrl+O">📂 <span data-i18n="openShort">Open</span></button>
+    <button id="saveBtn" class="primary" title="Ctrl+S">💾 <span data-i18n="saveShort">Save</span></button>
+    <button id="saveAsBtn" title="Ctrl+Shift+S"><span data-i18n="saveAsShort">Save As</span></button>
+    <span class="tool-sep"></span>
+    <button id="findBtn" title="Ctrl+F">🔍 <span data-i18n="findShort">Find</span></button>
+    <button id="replaceBtn" title="Ctrl+H"><span data-i18n="replaceShort">Replace</span></button>
+    <span class="spacer"></span>
+    <span id="pathLabel" class="path-label"></span>
+  </div>
+  <div id="warnBar" class="warn hidden"></div>
+</header>
+
+<div id="tabBar"></div>
+
+<main id="editorWrap">
+  <div id="gutter"><div id="gutterInner"></div></div>
+  <div id="codeArea">
+    <pre id="hl" aria-hidden="true"><code id="hlCode"></code></pre>
+    <textarea id="editor" spellcheck="false" autocomplete="off"
+      autocapitalize="off" autocorrect="off"></textarea>
+  </div>
+</main>
+
+<div id="findBar" class="hidden">
+  <input id="findInput" type="text" spellcheck="false">
+  <button id="findPrevBtn" title="Shift+F3">▲</button>
+  <button id="findNextBtn" title="F3">▼</button>
+  <span id="findCount" class="find-count"></span>
+  <input id="replaceInput" type="text" spellcheck="false">
+  <button id="replaceOneBtn" data-i18n="replaceOne">Replace</button>
+  <button id="replaceAllBtn" data-i18n="replaceAll">Replace all</button>
+  <label class="row small"><input type="checkbox" id="optCase">
+    <span data-i18n="matchCase">Match case</span></label>
+  <label class="row small"><input type="checkbox" id="optWord">
+    <span data-i18n="wholeWord">Whole word</span></label>
+  <label class="row small"><input type="checkbox" id="optRegex">
+    <span data-i18n="regex">Regex</span></label>
+  <span class="spacer"></span>
+  <button id="findCloseBtn">✕</button>
+</div>
+
+<div id="confirmPanel" class="modal hidden">
+  <div class="modal-card">
+    <h2 id="confirmTitle"></h2>
+    <p class="about-text" id="confirmText"></p>
+    <div class="modal-actions">
+      <button id="confirmCancel" data-i18n="cancel">Cancel</button>
+      <button id="confirmDiscard" data-i18n="discard">Don't save</button>
+      <button id="confirmSave" class="primary" data-i18n="saveShort">Save</button>
+    </div>
+  </div>
+</div>
+
+<div id="goLinePanel" class="modal hidden">
+  <div class="modal-card">
+    <h2 data-i18n="goLineTitle">Go to line</h2>
+    <label class="row"><span data-i18n="lineNumber">Line number</span>
+      <input id="goLineInput" type="number" min="1"></label>
+    <div class="modal-actions">
+      <button id="goLineCancel" data-i18n="cancel">Cancel</button>
+      <button id="goLineOk" class="primary" data-i18n="go">Go</button>
+    </div>
+  </div>
+</div>
+
+<div id="settingsPanel" class="modal hidden">
+  <div class="modal-card">
+    <h2 data-i18n="settings">Settings</h2>
+    <label class="row"><span data-i18n="theme">Theme</span>
+      <select id="setTheme"></select></label>
+    <label class="row"><span data-i18n="language">Language</span>
+      <select id="setLang"><option value="en">English</option><option value="ko">한국어</option></select></label>
+    <label class="row"><span data-i18n="fontSize">Editor font size</span>
+      <input id="setFontSize" type="number" min="10" max="28"></label>
+    <label class="row"><input type="checkbox" id="setWrap">
+      <span data-i18n="wordWrap">Word wrap</span></label>
+    <p class="hint" data-i18n="settingsHint">Files are never opened automatically. Opened files keep their encoding (UTF-8, UTF-16, EUC-KR…) and line endings (LF/CRLF) when saved, unless you change them in the Tools menu. Files up to 10 MB / 200,000 lines can be opened.</p>
+    <p class="hint" id="dataPath"></p>
+    <div class="modal-actions">
+      <button id="settingsClose" class="primary" data-i18n="saveClose">Save &amp; Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="aboutPanel" class="modal hidden">
+  <div class="modal-card">
+    <h2 data-i18n="about">About</h2>
+    <p class="about-text" data-i18n="aboutText">Text editor for Linux (Notepad++-style core). Tabs, line numbers, find &amp; replace (case / whole word / regex), syntax highlighting for Rust, Python, JavaScript, TypeScript, JSON, HTML, CSS, Shell, Markdown, TOML, YAML, INI, C, C++, Go, Java and SQL. Encoding (UTF-8, UTF-8 BOM, UTF-16 LE/BE, EUC-KR, Latin-1) and line endings (LF/CRLF/CR) are detected, shown in the status bar, and kept on save. Changed tabs are marked ● and closing asks before discarding. Files up to 10 MB / 200,000 lines; bigger or binary files are refused with an explanation. No macros, plugins or session restore in this version.</p>
+    <div class="modal-actions">
+      <button id="aboutClose" class="primary" data-i18n="close">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<footer>
+  <span id="status"></span>
+  <span class="spacer"></span>
+  <span id="cursorInfo" class="status-item"></span>
+  <span id="encInfo" class="status-item"></span>
+  <span id="eolInfo" class="status-item"></span>
+  <span id="langInfo" class="status-item"></span>
+  <span>omapad-v2 · v0.2.0</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "Text editor (Notepad++-style core only): tabs with modified dot + unsaved badge, close/quit asks Save/Don't save/Cancel, open several files at once (picker, drag & drop, Open-With argv), nothing opened automatically (starts with one empty tab). Line numbers, word wrap, font size, Tab/Shift+Tab indent, Enter keeps indentation, Ctrl+/ line comment, Ctrl+G go to line, word count. Find & replace bar (match case / whole word / regex with $1, match count, replace one/all). Syntax highlighting for Rust/Python/JavaScript/TypeScript/JSON/HTML/CSS/Shell/Markdown/TOML/YAML/INI/C/C++/Go/Java/SQL (off over ~300k chars, status bar notes it). Encoding detected and shown (UTF-8, UTF-8 BOM, UTF-16 LE/BE, EUC-KR, Latin-1) and line endings (LF/CRLF/CR/Mixed) kept on save; Tools menu can change either (applies on save); unencodable character is a clear error; lossy decode warns and suggests Save As UTF-8. Large-file cap 10 MB / 200,000 lines and binary files refused with explanation. Atomic save (temp+rename, permissions kept). Pastel caramel notepad+pencil icon (no face-like elements), caramel theme default, 10 themes, English default / Korean saved, program name in title bar only, File/Edit/Tools/Help menu, version in footer.",
+      "features": [
+        "Tabs with modified ● mark and unsaved count; closing a changed tab or quitting asks Save / Don't save / Cancel",
+        "Open several files at once (picker, drag & drop, Open With); nothing opens automatically",
+        "Line numbers, word wrap, font size, indent/dedent, auto-indent, Ctrl+/ comment, go to line, word count",
+        "Find & replace with match case / whole word / regex ($1 groups), match count, replace one or all",
+        "Syntax highlighting: Rust, Python, JavaScript, TypeScript, JSON, HTML, CSS, Shell, Markdown, TOML, YAML, INI, C, C++, Go, Java, SQL",
+        "Encoding (UTF-8/BOM, UTF-16 LE/BE, EUC-KR, Latin-1) and line endings (LF/CRLF/CR/Mixed) detected, shown, kept on save; changeable in Tools menu",
+        "Files up to 10 MB / 200,000 lines; bigger or binary files refused with an explanation",
+        "Pastel caramel icon/theme, 10 themes, English default / Korean saved, version in footer"
+      ],
+      "github": "",
+      "id": "omapad",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v2",
+      "links": [],
+      "memo": "OneMoreApp public name OMA-Pad. Bufflo order #5 (2026-12-23), Xubuntu 24.04 KDE X11 first, Arch KVM next. Macros/plugins/session restore/split view/find-in-files excluded in v1. File picker kdialog/zenity optional; install registers Open-With for text files but does not change default editor. Core tests (12) + node pure-function tests + headless capture/interaction checks done in the build environment; Tauri full build not possible there (no gdk-3.0 dev libs), PC build/run not yet confirmed.",
+      "name": "OMA-Pad",
+      "site": "",
+      "versions": [
+        {
+          "blocked": false,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "First version: tab editing with modified marks and close/quit save confirmation, open/save/save-as/save-all, line numbers, find & replace (case/whole-word/regex), syntax highlighting for 16 languages, encoding (UTF-8/BOM, UTF-16, EUC-KR, Latin-1) and line-ending (LF/CRLF/CR/Mixed) detection kept on save, 10 MB / 200k-line cap with explanation, pastel caramel icon, 10 themes, EN/KO.",
+          "status": "최신",
+          "version": "v1"
+        },
+        {
+          "version": "v2",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-Pad (OMA- distribution naming). No functional change."
+        }
+      ],
+      "zip_prefix": "omapad"
+    }
+  ]
+}
