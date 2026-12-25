@@ -5,7 +5,7 @@
  "kind": "linux",
  "version": "v2",
  "display_version": "0.2.0",
- "released_at": "2026-12-24",
+ "released_at": "2026-12-25",
  "summary": "Text editor (Notepad++-style core only): tabs with modified dot + unsaved badge, close/quit asks Save/Don't save/Cancel, open several files at once (picker, drag & drop, Open-With argv), nothing opened automatically (starts with one empty tab). Line numbers, word wrap, font size, Tab/Shift+Tab indent, Enter keeps indentation, Ctrl+/ line comment, Ctrl+G go to line, word count. Find & replace bar (match case / whole word / regex with $1, match count, replace one/all). Syntax highlighting for Rust/Python/JavaScript/TypeScript/JSON/HTML/CSS/Shell/Markdown/TOML/YAML/INI/C/C++/Go/Java/SQL (off over ~300k chars, status bar notes it). Encoding detected and shown (UTF-8, UTF-8 BOM, UTF-16 LE/BE, EUC-KR, Latin-1) and line endings (LF/CRLF/CR/Mixed) kept on save; Tools menu can change either (applies on save); unencodable character is a clear error; lossy decode warns and suggests Save As UTF-8. Large-file cap 10 MB / 200,000 lines and binary files refused with explanation. Atomic save (temp+rename, permissions kept). Pastel caramel notepad+pencil icon (no face-like elements), caramel theme default, 10 themes, English default / Korean saved, program name in title bar only, File/Edit/Tools/Help menu, version in footer.",
  "category": "데스크톱·유틸리티",
  "title_ko": "OMA-Pad",
