@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="caramel">
+<head>
+<meta charset="utf-8">
+<title>OMA-Pad</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav class="menubar" id="menubar">
+    <div class="menu">
+      <button class="menu-btn" data-menu="file" data-i18n="menuFile">File</button>
+      <div class="menu-list hidden" id="menu-file">
+        <button id="mNew" data-i18n="newTab">New tab (Ctrl+N)</button>
+        <button id="mOpen" data-i18n="open">Open… (Ctrl+O)</button>
+        <button id="mSave" data-i18n="save">Save (Ctrl+S)</button>
+        <button id="mSaveAs" data-i18n="saveAs">Save As… (Ctrl+Shift+S)</button>
+        <button id="mSaveAll" data-i18n="saveAll">Save all</button>
+        <button id="mCloseTab" data-i18n="closeTab">Close tab (Ctrl+W)</button>
+        <button id="mCloseOthers">Close other tabs</button>
+        <button id="mCloseAll">Close all tabs</button>
+        <button id="mReopen">Reopen closed tab (Ctrl+Shift+T)</button>
+        <div class="menu-sep"></div>
+        <div class="menu-label">Recent files</div>
+        <div id="recentItems"></div>
+        <div class="menu-sep"></div>
+        <button id="mPrint">Print… (Ctrl+P)</button>
+        <button id="mQuit" data-i18n="quit">Quit</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="edit" data-i18n="menuEdit">Edit</button>
+      <div class="menu-list hidden" id="menu-edit">
+        <button id="mUndo" data-i18n="undo">Undo (Ctrl+Z)</button>
+        <button id="mRedo" data-i18n="redo">Redo (Ctrl+Y)</button>
+        <button id="mSelectAll" data-i18n="selectAll">Select all (Ctrl+A)</button>
+        <button id="mFind" data-i18n="find">Find… (Ctrl+F)</button>
+        <button id="mReplace" data-i18n="replace">Replace… (Ctrl+H)</button>
+        <button id="mGoLine" data-i18n="goLine">Go to line… (Ctrl+G)</button>
+        <button id="mCut">Cut (Ctrl+X)</button>
+        <button id="mCopy">Copy (Ctrl+C)</button>
+        <button id="mPaste">Paste (Ctrl+V)</button>
+        <div class="menu-sep"></div>
+        <button id="mDupLine">Duplicate line (Ctrl+D)</button>
+        <button id="mDelLine">Delete line (Ctrl+Shift+K)</button>
+        <button id="mMoveUp">Move line up (Alt+↑)</button>
+        <button id="mMoveDown">Move line down (Alt+↓)</button>
+        <button id="mComment" data-i18n="toggleComment">Toggle line comment (Ctrl+/)</button>
+        <div class="menu-sep"></div>
+        <button id="mUpper">UPPERCASE selection</button>
+        <button id="mLower">lowercase selection</button>
+        <button id="mTitle">Title Case selection</button>
+        <button id="mSortLines">Sort lines</button>
+        <button id="mDedupeLines">Remove duplicate lines</button>
+        <button id="mTrimLines">Trim trailing spaces</button>
+        <button id="mRemoveEmpty">Remove empty lines</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="search">Search</button>
+      <div class="menu-list hidden" id="menu-search">
+        <button id="mFind2">Find… (Ctrl+F)</button>
+        <button id="mReplace2">Replace… (Ctrl+H)</button>
+        <button id="mFindAll">Find all in document</button>
+        <button id="mFindFiles">Find in files… (Ctrl+Shift+F)</button>
+        <button id="mGoLine2">Go to line… (Ctrl+G)</button>
+        <div class="menu-sep"></div>
+        <button id="mBookmark">Toggle bookmark (Ctrl+F2)</button>
+        <button id="mBookmarkNext">Next bookmark (F2)</button>
+        <button id="mBookmarkPrev">Previous bookmark (Shift+F2)</button>
+        <button id="mBookmarkClear">Clear bookmarks</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="view">View</button>
+      <div class="menu-list hidden" id="menu-view">
+        <button id="mSidebar">Folder / function panel</button>
+        <button id="mMinimap">Document map (minimap)</button>
+        <button id="mSplit">Split view (second document)</button>
+        <button id="mWhitespace">Show whitespace &amp; line endings</button>
+        <button id="mWrap2">Word wrap</button>
+        <div class="menu-sep"></div>
+        <div class="menu-label">Language (syntax highlighting)</div>
+        <div id="languageItems"></div>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="macro">Macro</button>
+      <div class="menu-list hidden" id="menu-macro">
+        <button id="mMacroRecord">● Start recording</button>
+        <button id="mMacroPlay">▶ Play macro (Ctrl+Shift+P)</button>
+        <button id="mMacroPlayMany">Play macro many times…</button>
+        <button id="mMacroSave">Save current macro…</button>
+        <div class="menu-sep"></div>
+        <div class="menu-label">Saved macros</div>
+        <div id="macroItems"></div>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="plugins">Plugins</button>
+      <div class="menu-list hidden" id="menu-plugins">
+        <button data-tool="json">JSON format / validate</button>
+        <button data-tool="xml">XML / HTML format</button>
+        <button data-tool="b64enc">Base64 encode selection</button>
+        <button data-tool="b64dec">Base64 decode selection</button>
+        <button data-tool="urlenc">URL encode selection</button>
+        <button data-tool="urldec">URL decode selection</button>
+        <button data-tool="hash">SHA-256 of selection/document</button>
+        <button data-tool="compare">Compare with another tab…</button>
+        <button data-tool="stats">Document statistics</button>
+        <div class="menu-sep"></div>
+        <button id="mPluginManager">Plugin manager (write your own)…</button>
+        <div class="menu-label">My plugins</div>
+        <div id="pluginItems"></div>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="tools" data-i18n="menuTools">Tools</button>
+      <div class="menu-list hidden" id="menu-tools">
+        <button id="mWrap" data-i18n="wordWrap">Word wrap</button>
+        <button id="mFontMinus" data-i18n="fontMinus">Smaller font (Ctrl+-)</button>
+        <button id="mFontPlus" data-i18n="fontPlus">Bigger font (Ctrl++)</button>
+        <div class="menu-sep"></div>
+        <div class="menu-label" data-i18n="encodingLabel">Encoding (applies on save)</div>
+        <div id="encodingItems"></div>
+        <div class="menu-sep"></div>
+        <div class="menu-label" data-i18n="eolLabel">Line endings (applies on save)</div>
+        <div id="eolItems"></div>
+        <div class="menu-sep"></div>
+        <button id="mWordCount" data-i18n="wordCount">Word count</button>
+        <button id="mSettings" data-i18n="settings">Settings</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="help" data-i18n="menuHelp">Help</button>
+      <div class="menu-list hidden" id="menu-help">
+        <button id="mAbout" data-i18n="about">About</button>
+      </div>
+    </div>
+    <span class="spacer"></span>
+    <span id="dirtyBadge" class="badge off"></span>
+  </nav>
+  <div class="toolbar">
+    <button id="newBtn" title="Ctrl+N">📄 <span data-i18n="newShort">New</span></button>
+    <button id="openBtn" title="Ctrl+O">📂 <span data-i18n="openShort">Open</span></button>
+    <button id="saveBtn" class="primary" title="Ctrl+S">💾 <span data-i18n="saveShort">Save</span></button>
+    <button id="saveAsBtn" title="Ctrl+Shift+S"><span data-i18n="saveAsShort">Save As</span></button>
+    <span class="tool-sep"></span>
+    <button id="findBtn" title="Ctrl+F">🔍 <span data-i18n="findShort">Find</span></button>
+    <button id="replaceBtn" title="Ctrl+H"><span data-i18n="replaceShort">Replace</span></button>
+    <button id="sidebarBtn" title="Folder / function panel">🗂 Panel</button>
+    <button id="splitBtn" title="Split view">◫ Split</button>
+    <button id="macroBtn" title="Macro record / play">● Macro</button>
+    <span class="spacer"></span>
+    <span id="pathLabel" class="path-label"></span>
+  </div>
+  <div id="warnBar" class="warn hidden"></div>
+</header>
+
+<div id="tabBar"></div>
+
+<div id="workArea">
+  <aside id="sidebar" class="hidden">
+    <div class="side-tabs">
+      <button data-side="files" class="active">Files</button>
+      <button data-side="funcs">Functions</button>
+      <button data-side="marks">Bookmarks</button>
+      <button data-side="results">Results</button>
+    </div>
+    <div id="side-files" class="side-pane">
+      <div class="side-row"><input id="folderInput" type="text" spellcheck="false" placeholder="Folder path">
+      <button id="folderGo">Go</button></div>
+      <div id="folderList" class="side-list"></div>
+    </div>
+    <div id="side-funcs" class="side-pane hidden"><div id="funcList" class="side-list"></div></div>
+    <div id="side-marks" class="side-pane hidden"><div id="markList" class="side-list"></div></div>
+    <div id="side-results" class="side-pane hidden"><div id="resultList" class="side-list"></div></div>
+  </aside>
+  <main id="editorWrap">
+    <div id="gutter"><div id="gutterInner"></div></div>
+    <div id="codeArea">
+      <pre id="hl" aria-hidden="true"><code id="hlCode"></code></pre>
+      <textarea id="editor" spellcheck="false" autocomplete="off"
+        autocapitalize="off" autocorrect="off"></textarea>
+      <div id="acPopup" class="hidden"></div>
+    </div>
+    <div id="splitPane" class="hidden">
+      <div class="split-head"><select id="splitSelect"></select></div>
+      <div id="splitCode">
+        <pre id="splitHl" aria-hidden="true"><code id="splitHlCode"></code></pre>
+        <textarea id="splitEditor" spellcheck="false" autocomplete="off"
+          autocapitalize="off" autocorrect="off"></textarea>
+      </div>
+    </div>
+    <div id="minimap" class="hidden" title="Document map"><pre id="minimapPre"></pre><div id="minimapView"></div></div>
+  </main>
+</div>
+<div id="tabMenu" class="context-menu hidden"></div>
+
+<div id="findBar" class="hidden">
+  <input id="findInput" type="text" spellcheck="false">
+  <button id="findPrevBtn" title="Shift+F3">▲</button>
+  <button id="findNextBtn" title="F3">▼</button>
+  <span id="findCount" class="find-count"></span>
+  <input id="replaceInput" type="text" spellcheck="false">
+  <button id="replaceOneBtn" data-i18n="replaceOne">Replace</button>
+  <button id="replaceAllBtn" data-i18n="replaceAll">Replace all</button>
+  <button id="findAllBtn">Find all</button>
+  <button id="findFilesBtn">In files…</button>
+  <label class="row small"><input type="checkbox" id="optCase">
+    <span data-i18n="matchCase">Match case</span></label>
+  <label class="row small"><input type="checkbox" id="optWord">
+    <span data-i18n="wholeWord">Whole word</span></label>
+  <label class="row small"><input type="checkbox" id="optRegex">
+    <span data-i18n="regex">Regex</span></label>
+  <span class="spacer"></span>
+  <button id="findCloseBtn">✕</button>
+</div>
+
+<div id="confirmPanel" class="modal hidden">
+  <div class="modal-card">
+    <h2 id="confirmTitle"></h2>
+    <p class="about-text" id="confirmText"></p>
+    <div class="modal-actions">
+      <button id="confirmCancel" data-i18n="cancel">Cancel</button>
+      <button id="confirmDiscard" data-i18n="discard">Don't save</button>
+      <button id="confirmSave" class="primary" data-i18n="saveShort">Save</button>
+    </div>
+  </div>
+</div>
+
+<div id="goLinePanel" class="modal hidden">
+  <div class="modal-card">
+    <h2 data-i18n="goLineTitle">Go to line</h2>
+    <label class="row"><span data-i18n="lineNumber">Line number</span>
+      <input id="goLineInput" type="number" min="1"></label>
+    <div class="modal-actions">
+      <button id="goLineCancel" data-i18n="cancel">Cancel</button>
+      <button id="goLineOk" class="primary" data-i18n="go">Go</button>
+    </div>
+  </div>
+</div>
+
+<div id="settingsPanel" class="modal hidden">
+  <div class="modal-card">
+    <h2 data-i18n="settings">Settings</h2>
+    <label class="row"><span data-i18n="theme">Theme</span>
+      <select id="setTheme"></select></label>
+    <label class="row"><span data-i18n="language">Language</span>
+      <select id="setLang"><option value="en">English</option><option value="ko">한국어</option></select></label>
+    <label class="row"><span data-i18n="fontSize">Editor font size</span>
+      <input id="setFontSize" type="number" min="10" max="28"></label>
+    <label class="row"><input type="checkbox" id="setWrap">
+      <span data-i18n="wordWrap">Word wrap</span></label>
+    <label class="row"><span>Tab size</span><input id="setTabSize" type="number" min="1" max="16"></label>
+    <label class="row"><input type="checkbox" id="setRestore"><span>Restore session (reopen tabs) on start</span></label>
+    <label class="row"><input type="checkbox" id="setAutocomplete"><span>Autocomplete (Ctrl+Space)</span></label>
+    <label class="row"><input type="checkbox" id="setBracket"><span>Auto-close brackets &amp; quotes</span></label>
+    <label class="row"><input type="checkbox" id="setWhitespace"><span>Show whitespace &amp; line endings</span></label>
+    <label class="row"><input type="checkbox" id="setMinimap"><span>Document map (minimap)</span></label>
+    <label class="row"><input type="checkbox" id="setSidebar"><span>Folder / function panel</span></label>
+    <p class="hint" data-i18n="settingsHint">Files are never opened automatically. Opened files keep their encoding (UTF-8, UTF-16, EUC-KR…) and line endings (LF/CRLF) when saved, unless you change them in the Tools menu. Files up to 10 MB / 200,000 lines can be opened.</p>
+    <p class="hint" id="dataPath"></p>
+    <div class="modal-actions">
+      <button id="settingsClose" class="primary" data-i18n="saveClose">Save &amp; Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="aboutPanel" class="modal hidden">
+  <div class="modal-card">
+    <h2 data-i18n="about">About</h2>
+    <p class="about-text" data-i18n="aboutText">Text editor for Linux (Notepad++-style core). Tabs, line numbers, find &amp; replace (case / whole word / regex), syntax highlighting for Rust, Python, JavaScript, TypeScript, JSON, HTML, CSS, Shell, Markdown, TOML, YAML, INI, C, C++, Go, Java and SQL. Encoding (UTF-8, UTF-8 BOM, UTF-16 LE/BE, EUC-KR, Latin-1) and line endings (LF/CRLF/CR) are detected, shown in the status bar, and kept on save. Changed tabs are marked ● and closing asks before discarding. Files up to 10 MB / 200,000 lines; bigger or binary files are refused with an explanation. Macros, plugins, bookmarks, split view, document map, find in files and optional session restore included.</p>
+    <div class="modal-actions">
+      <button id="aboutClose" class="primary" data-i18n="close">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="findFilesPanel" class="modal hidden"><div class="modal-card">
+  <h2>Find in files</h2>
+  <label class="row"><span>Folder</span><input id="ffDir" type="text" spellcheck="false" style="flex:1"></label>
+  <label class="row"><span>Find</span><input id="ffQuery" type="text" spellcheck="false" style="flex:1"></label>
+  <label class="row small"><input type="checkbox" id="ffCase"> Match case</label>
+  <label class="row small"><input type="checkbox" id="ffWord"> Whole word</label>
+  <p class="hint">Searches text files recursively (skips .git, target, node_modules, binary files). Results appear in the panel; click one to open it at that line.</p>
+  <div class="modal-actions"><button id="ffCancel">Cancel</button>
+  <button id="ffOk" class="primary">Search</button></div></div></div>
+
+<div id="pluginPanel" class="modal hidden"><div class="modal-card wide">
+  <h2>Plugin manager</h2>
+  <p class="hint">Write a small JavaScript plugin. It gets <code>api</code>: api.text, api.selection, api.insert(s), api.replaceSelection(s), api.setText(s), api.toast(msg), api.name, api.language. Plugins are saved in your settings and appear in the Plugins menu.</p>
+  <label class="row"><span>Name</span><input id="pluginName" type="text" style="flex:1"></label>
+  <textarea id="pluginCode" rows="9" spellcheck="false" class="code-input"></textarea>
+  <div id="pluginSaved" class="side-list"></div>
+  <div class="modal-actions"><button id="pluginDelete">Delete</button><button id="pluginRun">Run now</button>
+  <button id="pluginSave" class="primary">Save plugin</button><button id="pluginClose">Close</button></div></div></div>
+
+<div id="comparePanel" class="modal hidden"><div class="modal-card wide">
+  <h2>Compare tabs</h2>
+  <label class="row"><span>Compare current with</span><select id="compareSelect" style="flex:1"></select></label>
+  <pre id="compareOut" class="compare-out"></pre>
+  <div class="modal-actions"><button id="compareRun" class="primary">Compare</button>
+  <button id="compareClose">Close</button></div></div></div>
+
+<div id="toast" class="toast hidden"></div>
+<footer>
+  <span id="status"></span>
+  <span class="spacer"></span>
+  <span id="cursorInfo" class="status-item"></span>
+  <span id="encInfo" class="status-item"></span>
+  <span id="eolInfo" class="status-item"></span>
+  <span id="langInfo" class="status-item"></span>
+  <span>omapad-v3 · v0.3.0</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
